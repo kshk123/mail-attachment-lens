@@ -77,5 +77,5 @@ or through Gmail while they remain in Trash.
 
 ## Contact
 
-Support contact details are provided on the extension's Chrome Web Store
-listing and public GitHub repository.
+For support or privacy questions, open an issue in the public
+[GitHub issue tracker](https://github.com/kshk123/mail-attachment-lens/issues).

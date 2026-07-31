@@ -111,6 +111,11 @@ action, the extension moves the selected individual messages to Gmail Trash.
 Undo calls Gmail's untrash operation. The extension does not permanently delete
 messages.
 
+## Support
+
+For help or to report a problem, open an issue in the
+[GitHub issue tracker](https://github.com/kshk123/mail-attachment-lens/issues).
+
 ## OAuth publication note
 
 `gmail.modify` is a restricted Google OAuth scope. Development with configured
