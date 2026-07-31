@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Privacy policy for the Mail Attachment Lens browser extension."
+    />
+    <meta name="theme-color" content="#1d5138" />
+    <title>Privacy Policy · Mail Attachment Lens</title>
+    <link rel="icon" href="../assets/icon-48.png" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header shell">
+      <a class="brand" href="../">
+        <img src="../assets/icon-128.png" alt="" />
+        <span>Mail Attachment Lens</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Privacy</a>
+      </nav>
+    </header>
+
+    <main class="shell policy">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated July 30, 2026</p>
+
+      <h2>Overview</h2>
+      <p>
+        Mail Attachment Lens is a browser extension that lets a user search
+        their Gmail mailbox and list matching attachments. The extension does
+        not operate an application backend.
+      </p>
+
+      <h2>Gmail data</h2>
+      <p>
+        After the user grants Gmail access, the extension requests the
+        <code>gmail.modify</code> OAuth scope. It uses Gmail data only to
+        perform searches initiated by the user, display attachment metadata,
+        download selected attachments, link back to source messages, and move
+        messages to or from Gmail Trash when the user explicitly requests it.
+      </p>
+      <p>
+        The scope is broader than the operations exposed by the extension. Mail
+        Attachment Lens does not compose or send mail, permanently delete
+        messages, or modify messages in any other way.
+      </p>
+
+      <h2>Local processing</h2>
+      <p>
+        Search queries, message metadata, attachment metadata, filtering, and
+        sorting are processed in the browser. Attachment contents are fetched
+        only when needed for a user-requested download.
+      </p>
+
+      <h2>Authentication</h2>
+      <p>
+        The extension uses Chrome Identity to obtain a Google OAuth access
+        token. The token is managed by Chrome and used only to communicate
+        directly with Google's Gmail API over HTTPS. It is not sent to or
+        stored by the extension developer.
+      </p>
+
+      <h2>Data not collected</h2>
+      <p>The extension does not:</p>
+      <ul>
+        <li>Send Gmail data to a server operated by the developer</li>
+        <li>Sell user data or use it for advertising</li>
+        <li>Track browsing activity</li>
+        <li>Permanently delete Gmail messages or bypass Gmail Trash</li>
+        <li>Compose or send email</li>
+        <li>Retain attachment contents after a download is complete</li>
+      </ul>
+
+      <h2>Local storage</h2>
+      <p>
+        The extension does not persist search results or attachment contents.
+        Gmail message IDs needed for Undo are stored temporarily in Chrome's
+        extension-only local storage on the user's device. Undo history is
+        limited to 20 recent Trash actions and expires after seven days. It is
+        not synchronized or sent to the developer.
+      </p>
+      <p>
+        The extension also stores the open dashboard tab reference for the
+        current browser session and a local version marker used when OAuth
+        permissions change.
+      </p>
+
+      <h2>Third parties</h2>
+      <p>
+        Gmail data is retrieved from Google and remains subject to Google's
+        terms and privacy policy. No additional third-party data processor is
+        used by the extension.
+      </p>
+
+      <h2>Limited Use</h2>
+      <p>
+        The use of information received from Google APIs will adhere to the
+        Chrome Web Store User Data Policy, including the Limited Use
+        requirements. Google user data is used only to provide the extension's
+        user-facing Gmail attachment search, download, and reversible Trash
+        features. It is not transferred for advertising, sold to third
+        parties, used to determine creditworthiness, or made available for
+        humans to read.
+      </p>
+
+      <h2>User control</h2>
+      <p>
+        Users can revoke Gmail access through their Google Account permissions
+        and remove local extension data by uninstalling the extension. Messages
+        moved to Trash through the extension can be restored with selective
+        Undo or through Gmail while they remain in Trash.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Support contact details are provided on the extension's Chrome Web
+        Store listing and public GitHub repository.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        Mail Attachment Lens is an independent extension and is not affiliated
+        with or endorsed by Google.
+      </div>
+    </footer>
+  </body>
+</html>

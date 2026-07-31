@@ -1,0 +1,81 @@
+# Privacy Policy for Mail Attachment Lens
+
+**Last updated July 30, 2026**
+
+## Overview
+
+Mail Attachment Lens is a browser extension that lets a user search their
+Gmail mailbox and list matching attachments. The extension does not operate an
+application backend.
+
+## Gmail data
+
+After the user grants Gmail access, the extension requests the
+`gmail.modify` OAuth scope. It uses Gmail data only to perform searches
+initiated by the user, display attachment metadata, download selected
+attachments, link back to source messages, and move messages to or from Gmail
+Trash when the user explicitly requests it.
+
+The `gmail.modify` scope is broader than the operations exposed by the
+extension. The extension does not compose or send mail, permanently delete
+messages, or modify messages in any other way.
+
+## Local processing
+
+Search queries, message metadata, attachment metadata, filtering, and sorting
+are processed in the browser. Attachment contents are fetched only when needed
+for a user-requested download.
+
+## Authentication
+
+The extension uses Chrome Identity to obtain a Google OAuth access token. The
+token is managed by Chrome and used only to communicate directly with Google's
+Gmail API over HTTPS. It is not sent to or stored by the extension developer.
+
+## Data not collected
+
+The extension does not:
+
+- Send Gmail data to a server operated by the extension developer
+- Sell user data
+- Use Gmail data for advertising
+- Track browsing activity
+- Permanently delete Gmail messages or bypass Gmail Trash
+- Compose or send email
+- Retain attachment contents after a download is complete
+
+## Local storage
+
+The extension does not persist search results or attachment contents. It stores
+only minimal extension state, such as the open dashboard tab reference, the
+completed OAuth-scope migration version, and Gmail message IDs from up to 20
+recent Trash actions so multi-level Undo remains available after the dashboard
+is closed. That Undo history stays in the browser and expires after seven
+days.
+
+## Third parties
+
+Gmail data is retrieved from Google and remains subject to Google's terms and
+privacy policy. No additional third-party data processor is used by the
+extension.
+
+## Limited Use
+
+The use of information received from Google APIs will adhere to the Chrome Web
+Store User Data Policy, including the Limited Use requirements. Google user
+data is used only to provide the extension's user-facing Gmail attachment
+search, download, and reversible Trash features. It is not transferred for
+advertising, sold to third parties, used to determine creditworthiness, or made
+available for humans to read.
+
+## User control
+
+Users can revoke Gmail access through their Google Account permissions and can
+remove local extension data by uninstalling the extension. Messages moved to
+Trash through the extension can be restored with the extension's Undo action
+or through Gmail while they remain in Trash.
+
+## Contact
+
+Support contact details are provided on the extension's Chrome Web Store
+listing and public GitHub repository.
