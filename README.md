@@ -4,6 +4,8 @@ A local browser extension that turns Gmail attachments into a sortable file
 list, downloads requested files, and moves unwanted source emails to Trash with
 selective Undo.
 
+![Mail Attachment Lens demo](store-assets/video/mail-attachment-lens-demo.gif)
+
 The first implementation target is Google Chrome. Firefox will use the same
 search, extraction, filtering, sorting, storage, and UI code with a separate
 authentication adapter and browser build.
