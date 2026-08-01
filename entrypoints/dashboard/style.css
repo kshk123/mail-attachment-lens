@@ -122,7 +122,7 @@ h1 {
 }
 
 .account-note {
-  max-width: 340px;
+  max-width: 520px;
   background: #fff;
 }
 
@@ -136,6 +136,28 @@ h1 {
   color: #214f37;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.account-disconnect {
+  min-height: 24px;
+  padding: 0 0 0 10px;
+  border: 0;
+  border-left: 1px solid #d7ded9;
+  background: transparent;
+  color: #476453;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.account-disconnect:hover:not(:disabled) {
+  color: #183d29;
+  text-decoration: underline;
+}
+
+.account-disconnect:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .privacy-dot {
@@ -209,6 +231,45 @@ h1 {
   border-radius: 18px;
   background: rgb(255 255 255 / 85%);
   box-shadow: 0 24px 60px rgb(34 49 40 / 7%);
+}
+
+.connect-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 30px 32px;
+  border: 1px solid #cbd7cf;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 24px 60px rgb(34 49 40 / 7%);
+}
+
+.connect-panel h2 {
+  margin-bottom: 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.connect-panel p:not(.connect-kicker) {
+  max-width: 660px;
+  margin-bottom: 0;
+  color: #536058;
+  line-height: 1.6;
+}
+
+.connect-kicker {
+  margin-bottom: 7px;
+  color: #52705f;
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.connect-button {
+  flex: 0 0 auto;
+  min-width: 170px;
 }
 
 .field {
@@ -1162,6 +1223,11 @@ h1 {
   .header-status {
     align-items: flex-start;
     margin-top: 20px;
+  }
+
+  .connect-panel {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .email-result-header {

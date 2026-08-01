@@ -213,10 +213,14 @@ function buildTrashHistoryEmails(
 }
 
 export default function App() {
+  const [authStatus, setAuthStatus] = useState<
+    "checking" | "disconnected" | "connecting" | "connected"
+  >("checking");
   const [selectedLocationIds, setSelectedLocationIds] = useState<string[]>([]);
   const [gmailLabels, setGmailLabels] = useState<GmailLabel[]>([]);
   const [accountEmail, setAccountEmail] = useState("");
   const [isLoadingLocations, setIsLoadingLocations] = useState(true);
+  const [isDisconnecting, setIsDisconnecting] = useState(false);
   const [locationFilter, setLocationFilter] = useState("");
   const [dateRange, setDateRange] = useState<DateRangeFilter>("any");
   const [startDate, setStartDate] = useState("");
@@ -443,6 +447,7 @@ export default function App() {
       try {
         const token = await getChromeAccessToken(false);
         accessTokenRef.current = token;
+        setAuthStatus("connected");
         const session = createAuthSession(token);
         const [labelsResult, profileResult] = await Promise.allSettled([
           listGmailLabels(session, controller.signal),
@@ -457,7 +462,9 @@ export default function App() {
           }
         }
       } catch {
-        // A first-time user will authorize when they start their first search.
+        if (!controller.signal.aborted) {
+          setAuthStatus("disconnected");
+        }
       } finally {
         if (!controller.signal.aborted) {
           setIsLoadingLocations(false);
@@ -1152,25 +1159,104 @@ export default function App() {
 
   const reconnectGoogle = async (): Promise<void> => {
     setError("");
+    setAuthStatus("connecting");
+    setIsLoadingLocations(true);
     try {
       const currentToken = accessTokenRef.current;
       if (currentToken) {
         await forgetChromeAccessToken(currentToken);
         accessTokenRef.current = undefined;
       }
+      setAccountEmail("");
       const token = await getChromeAccessToken(true);
       accessTokenRef.current = token;
-      const profile = await getGmailProfile(
-        createAuthSession(token),
-        new AbortController().signal
-      );
+      const controller = new AbortController();
+      const session = createAuthSession(token);
+      const [labels, profile] = await Promise.all([
+        listGmailLabels(session, controller.signal),
+        getGmailProfile(session, controller.signal)
+      ]);
+      setGmailLabels(labels);
       setAccountEmail(profile.emailAddress);
+      setAuthStatus("connected");
+    } catch (caughtError) {
+      setAuthStatus("disconnected");
+      setError(
+        caughtError instanceof Error
+          ? caughtError.message
+          : "Could not connect to Google."
+      );
+    } finally {
+      setIsLoadingLocations(false);
+    }
+  };
+
+  const disconnectGoogle = async (): Promise<void> => {
+    if (isDisconnecting) {
+      return;
+    }
+
+    setError("");
+    setIsDisconnecting(true);
+    try {
+      searchControllerRef.current?.abort();
+      const currentToken = accessTokenRef.current;
+      if (currentToken) {
+        await forgetChromeAccessToken(currentToken);
+      }
+      await browser.storage.local.remove(UNDO_TRASH_STORAGE_KEY);
+
+      accessTokenRef.current = undefined;
+      searchControllerRef.current = undefined;
+      searchStateRef.current = undefined;
+      searchOptionsRef.current = undefined;
+      setAuthStatus("disconnected");
+      setAccountEmail("");
+      setGmailLabels([]);
+      setIsLoadingLocations(false);
+      setSelectedLocationIds([]);
+      setLocationFilter("");
+      setDateRange("any");
+      setStartDate("");
+      setEndDate("");
+      setDraftStartDate("");
+      setDraftEndDate("");
+      setIsDateDialogOpen(false);
+      setSender("");
+      setSubject("");
+      setCategories(["all"]);
+      setSortOrder("date-desc");
+      setMessageLimit("500");
+      setIncludeInline(false);
+      setAttachments([]);
+      setProgress(EMPTY_PROGRESS);
+      setIsSearching(false);
+      setCanResumeSearch(false);
+      setIsLargeSearchDialogOpen(false);
+      setActiveMessageLimit(500);
+      setHasCompletedSearch(false);
+      setDownloadKey("");
+      setLargeDownloadAttachment(null);
+      setSelectedMessageIds([]);
+      setExpandedMessageIds([]);
+      setIsTrashDialogOpen(false);
+      setTrashDialogMessageIds([]);
+      setUndoTrashHistory([]);
+      setUndoResultNotice("");
+      setIsUndoDialogOpen(false);
+      setTrashHistoryEmails([]);
+      setSelectedRestoreMessageIds([]);
+      setIsLoadingTrashHistory(false);
+      setTrashHistoryError("");
+      lastSelectedMessageIndexRef.current = null;
     } catch (caughtError) {
       setError(
         caughtError instanceof Error
           ? caughtError.message
-          : "Could not reconnect to Google."
+          : "Could not disconnect from Gmail."
       );
+    } finally {
+      setIsDisconnecting(false);
     }
   };
 
@@ -1210,10 +1296,24 @@ export default function App() {
           </p>
         </div>
         <div className="header-status">
-          {accountEmail && (
+          {authStatus === "connected" && accountEmail && (
             <div className="account-note">
               <span>Signed in as</span>
               <strong title={accountEmail}>{accountEmail}</strong>
+              <button
+                type="button"
+                className="account-disconnect"
+                onClick={() => void disconnectGoogle()}
+                disabled={
+                  isDisconnecting ||
+                  isSearching ||
+                  isMovingToTrash ||
+                  isUndoingTrash ||
+                  Boolean(downloadKey)
+                }
+              >
+                {isDisconnecting ? "Disconnecting…" : "Disconnect"}
+              </button>
             </div>
           )}
           <div className="privacy-note">
@@ -1274,6 +1374,32 @@ export default function App() {
         </section>
       )}
 
+      {isChromeOAuthConfigured() && authStatus !== "connected" && (
+        <section className="connect-panel" aria-labelledby="connect-heading">
+          <div>
+            <p className="connect-kicker">FIRST STEP</p>
+            <h2 id="connect-heading">Connect your Gmail</h2>
+            <p>
+              Choose the Gmail account whose attachments you want to search.
+              Your mailbox data stays between this extension and Google.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="primary-button connect-button"
+            onClick={() => void reconnectGoogle()}
+            disabled={authStatus === "checking" || authStatus === "connecting"}
+          >
+            {authStatus === "checking"
+              ? "Checking connection…"
+              : authStatus === "connecting"
+                ? "Connecting…"
+                : "Connect Gmail"}
+          </button>
+        </section>
+      )}
+
+      {authStatus === "connected" && (
       <section className="search-panel" aria-label="Attachment search">
         <div className="mail-filter-grid">
           <div className="field">
@@ -1496,6 +1622,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      )}
 
       {isSearching && (
         <section className="progress-panel" aria-live="polite">
