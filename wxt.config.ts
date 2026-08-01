@@ -5,7 +5,7 @@ export default defineConfig({
   manifest: () => ({
     name: "Mail Attachment Lens",
     description:
-      "Turn email attachments into a sortable file list. Use simple filters. Download files and move unwanted emails to Trash.",
+      "Turn email attachments into a sortable file list. Filter by type, sender, or date. Download files and clean up source emails.",
     version: "0.1.0",
     minimum_chrome_version: "105",
     permissions: ["identity", "storage"],
