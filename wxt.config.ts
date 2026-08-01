@@ -6,7 +6,7 @@ export default defineConfig({
     name: "Mail Attachment Lens",
     description:
       "Turn email attachments into a sortable file list. Filter by type, sender, or date. Download files and clean up source emails.",
-    version: "0.1.0",
+    version: "0.1.1",
     minimum_chrome_version: "105",
     permissions: ["identity", "storage"],
     host_permissions: ["https://gmail.googleapis.com/*"],
