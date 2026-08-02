@@ -1,6 +1,6 @@
 # Privacy Policy for Mail Attachment Lens
 
-**Last updated July 30, 2026**
+**Last updated August 1, 2026**
 
 ## Overview
 
@@ -13,12 +13,14 @@ application backend.
 After the user grants Gmail access, the extension requests the
 `gmail.modify` OAuth scope. It uses Gmail data only to perform searches
 initiated by the user, display attachment metadata, download selected
-attachments, link back to source messages, and move messages to or from Gmail
-Trash when the user explicitly requests it.
+attachments, link back to source messages, and, when the user explicitly
+requests it, move messages to Gmail Trash or restore them to their previous
+locations by reapplying saved Gmail labels.
 
 The `gmail.modify` scope is broader than the operations exposed by the
 extension. The extension does not compose or send mail, permanently delete
-messages, or modify messages in any other way.
+messages, or alter message contents. It modifies Gmail labels only for the
+user-requested Trash and Restore actions described above.
 
 ## Local processing
 
@@ -49,9 +51,9 @@ The extension does not:
 The extension does not persist search results or attachment contents. It stores
 only minimal extension state, such as the open dashboard tab reference, the
 completed OAuth-scope migration version, and Gmail message IDs from up to 20
-recent Trash actions so multi-level Undo remains available after the dashboard
-is closed. That Undo history stays in the browser and expires after seven
-days.
+recent Trash actions together with their Gmail label IDs so multi-level Undo
+can restore messages to their previous locations after the dashboard is
+closed. That Undo history stays in the browser and expires after seven days.
 
 ## Third parties
 

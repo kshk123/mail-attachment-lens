@@ -105,11 +105,24 @@ const EMPTY_PROGRESS: SearchProgress = {
 const COLLAPSED_ATTACHMENT_COUNT = 2;
 const ATTACHMENT_COLLAPSE_THRESHOLD = 3;
 const UNDO_TRASH_STORAGE_KEY = "undoTrashBatch";
+const RESTORABLE_SYSTEM_LABEL_IDS = new Set([
+  "INBOX",
+  "SPAM",
+  "UNREAD",
+  "STARRED",
+  "IMPORTANT",
+  "CATEGORY_PERSONAL",
+  "CATEGORY_SOCIAL",
+  "CATEGORY_PROMOTIONS",
+  "CATEGORY_UPDATES",
+  "CATEGORY_FORUMS"
+]);
 
 interface UndoTrashBatch {
   messageIds: string[];
   attachments: AttachmentResult[];
   createdAt: number;
+  labelIdsByMessageId: Record<string, string[]>;
   sourceSearchState?: GmailSearchState;
 }
 
@@ -179,7 +192,13 @@ async function persistUndoTrashHistory(
   await browser.storage.local.set({
     [UNDO_TRASH_STORAGE_KEY]: prunedHistory.map((batch) => ({
       messageIds: batch.messageIds,
-      createdAt: batch.createdAt
+      createdAt: batch.createdAt,
+      labelIdsByMessageId: Object.fromEntries(
+        batch.messageIds.map((messageId) => [
+          messageId,
+          batch.labelIdsByMessageId[messageId] ?? []
+        ])
+      )
     }))
   });
 }
@@ -486,7 +505,8 @@ export default function App() {
         const hydratedHistory = storedHistory.map((batch) => ({
           messageIds: batch.messageIds,
           attachments: [],
-          createdAt: batch.createdAt
+          createdAt: batch.createdAt,
+          labelIdsByMessageId: batch.labelIdsByMessageId ?? {}
         }));
         setUndoTrashHistory(hydratedHistory);
         await persistUndoTrashHistory(hydratedHistory);
@@ -890,6 +910,12 @@ export default function App() {
           messageIds: result.succeededIds,
           attachments: removedAttachments,
           createdAt: Date.now(),
+          labelIdsByMessageId: Object.fromEntries(
+            result.succeededIds.map((messageId) => [
+              messageId,
+              result.labelIdsByMessageId?.[messageId] ?? []
+            ])
+          ),
           sourceSearchState: activeSearchState
         };
         const nextUndoHistory = pruneUndoHistory([
@@ -1041,11 +1067,38 @@ export default function App() {
       const token =
         accessTokenRef.current ?? (await getChromeAccessToken(true));
       accessTokenRef.current = token;
+      const session = createAuthSession(token);
+      const refreshedLabels = await listGmailLabels(
+        session,
+        new AbortController().signal
+      );
+      setGmailLabels(refreshedLabels);
+      const validRestoreLabelIds = new Set(
+        refreshedLabels
+          .filter(
+            ({ id, type }) =>
+              type === "user" || RESTORABLE_SYSTEM_LABEL_IDS.has(id)
+          )
+          .map(({ id }) => id)
+      );
+      const selectedRestoreIdSet = new Set(selectedRestoreMessageIds);
+      const restoreLabelIdsByMessageId: Record<string, string[]> = {};
+      for (const batch of undoTrashHistory) {
+        for (const messageId of batch.messageIds) {
+          if (!selectedRestoreIdSet.has(messageId)) {
+            continue;
+          }
+          restoreLabelIdsByMessageId[messageId] = (
+            batch.labelIdsByMessageId[messageId] ?? []
+          ).filter((labelId) => validRestoreLabelIds.has(labelId));
+        }
+      }
       const result = await setGmailMessagesTrashed(
         selectedRestoreMessageIds,
         false,
-        createAuthSession(token),
-        new AbortController().signal
+        session,
+        new AbortController().signal,
+        restoreLabelIdsByMessageId
       );
       const restoredIdSet = new Set(result.succeededIds);
       const restoredAttachments: AttachmentResult[] = [];
@@ -1082,6 +1135,12 @@ export default function App() {
             messageIds: remainingMessageIds,
             attachments: batch.attachments.filter(({ messageId }) =>
               remainingMessageIdSet.has(messageId)
+            ),
+            labelIdsByMessageId: Object.fromEntries(
+              remainingMessageIds.map((messageId) => [
+                messageId,
+                batch.labelIdsByMessageId[messageId] ?? []
+              ])
             )
           });
         }

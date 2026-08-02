@@ -26,7 +26,7 @@
 
     <main class="shell policy">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated July 30, 2026</p>
+      <p class="updated">Last updated August 1, 2026</p>
 
       <h2>Overview</h2>
       <p>
@@ -40,13 +40,16 @@
         After the user grants Gmail access, the extension requests the
         <code>gmail.modify</code> OAuth scope. It uses Gmail data only to
         perform searches initiated by the user, display attachment metadata,
-        download selected attachments, link back to source messages, and move
-        messages to or from Gmail Trash when the user explicitly requests it.
+        download selected attachments, link back to source messages, and, when
+        the user explicitly requests it, move messages to Gmail Trash or
+        restore them to their previous locations by reapplying saved Gmail
+        labels.
       </p>
       <p>
         The scope is broader than the operations exposed by the extension. Mail
         Attachment Lens does not compose or send mail, permanently delete
-        messages, or modify messages in any other way.
+        messages, or alter message contents. It modifies Gmail labels only for
+        the user-requested Trash and Restore actions described above.
       </p>
 
       <h2>Local processing</h2>
@@ -78,10 +81,10 @@
       <h2>Local storage</h2>
       <p>
         The extension does not persist search results or attachment contents.
-        Gmail message IDs needed for Undo are stored temporarily in Chrome's
-        extension-only local storage on the user's device. Undo history is
-        limited to 20 recent Trash actions and expires after seven days. It is
-        not synchronized or sent to the developer.
+        Gmail message IDs and their Gmail label IDs needed for Undo are stored
+        temporarily in Chrome's extension-only local storage on the user's
+        device. Undo history is limited to 20 recent Trash actions and expires
+        after seven days. It is not synchronized or sent to the developer.
       </p>
       <p>
         The extension also stores the open dashboard tab reference for the

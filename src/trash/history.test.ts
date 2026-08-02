@@ -48,4 +48,27 @@ describe("Trash Undo history", () => {
       )
     ).toEqual([{ messageIds: ["valid"], createdAt: 100 }]);
   });
+
+  it("preserves saved labels used to restore the original location", () => {
+    expect(
+      parseStoredUndoHistory(
+        {
+          messageIds: ["message-1"],
+          createdAt: 100,
+          labelIdsByMessageId: {
+            "message-1": ["INBOX", "Label_1"]
+          }
+        },
+        100
+      )
+    ).toEqual([
+      {
+        messageIds: ["message-1"],
+        createdAt: 100,
+        labelIdsByMessageId: {
+          "message-1": ["INBOX", "Label_1"]
+        }
+      }
+    ]);
+  });
 });

@@ -110,8 +110,8 @@ their individual source email, and orders the results locally.
 Attachment bytes are fetched only when Download is selected. Gmail data is not
 sent to an application server. When the user explicitly confirms a Trash
 action, the extension moves the selected individual messages to Gmail Trash.
-Undo calls Gmail's untrash operation. The extension does not permanently delete
-messages.
+Undo removes the Trash label and reapplies the message's saved original labels.
+The extension does not permanently delete messages.
 
 ## Support
 

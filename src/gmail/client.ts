@@ -38,8 +38,11 @@ interface SearchCallbacks {
 export interface GmailMessageMutationResult {
   succeededIds: string[];
   failedIds: string[];
+  labelIdsByMessageId?: GmailMessageLabelMap;
   authorizationError?: GmailAuthorizationError;
 }
+
+export type GmailMessageLabelMap = Record<string, string[]>;
 
 export interface GmailSearchState {
   pageToken?: string;
@@ -375,11 +378,12 @@ export async function setGmailMessagesTrashed(
   messageIds: readonly string[],
   trashed: boolean,
   session: GmailAuthSession,
-  signal: AbortSignal
+  signal: AbortSignal,
+  restoreLabelIdsByMessageId: GmailMessageLabelMap = {}
 ): Promise<GmailMessageMutationResult> {
   const succeededIds: string[] = [];
   const failedIds: string[] = [];
-  const action = trashed ? "trash" : "untrash";
+  const capturedLabelIdsByMessageId: GmailMessageLabelMap = {};
 
   for (let index = 0; index < messageIds.length; index += 1) {
     signal.throwIfAborted();
@@ -389,13 +393,45 @@ export async function setGmailMessagesTrashed(
     }
 
     try {
-      await gmailFetch<GmailMessage>(
-        `/messages/${encodeURIComponent(messageId)}/${action}`,
-        session,
-        signal,
-        { method: "POST" }
-      );
+      let currentLabelIds: string[] = [];
+      if (trashed) {
+        const currentMessage = await gmailFetch<GmailMessage>(
+          `/messages/${encodeURIComponent(messageId)}?format=minimal&fields=id,labelIds`,
+          session,
+          signal
+        );
+        currentLabelIds = [...(currentMessage.labelIds ?? [])];
+      }
+      const restoreLabelIds = [
+        ...new Set(restoreLabelIdsByMessageId[messageId] ?? [])
+      ];
+      if (!trashed && restoreLabelIds.length > 0) {
+        await gmailFetch<GmailMessage>(
+          `/messages/${encodeURIComponent(messageId)}/modify`,
+          session,
+          signal,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              addLabelIds: restoreLabelIds,
+              removeLabelIds: ["TRASH"]
+            })
+          }
+        );
+      } else {
+        const action = trashed ? "trash" : "untrash";
+        await gmailFetch<GmailMessage>(
+          `/messages/${encodeURIComponent(messageId)}/${action}`,
+          session,
+          signal,
+          { method: "POST" }
+        );
+      }
       succeededIds.push(messageId);
+      if (trashed) {
+        capturedLabelIdsByMessageId[messageId] = currentLabelIds;
+      }
     } catch (error) {
       failedIds.push(
         ...messageIds.slice(index).filter((id): id is string => Boolean(id))
@@ -414,12 +450,21 @@ export async function setGmailMessagesTrashed(
       return {
         succeededIds,
         failedIds,
+        ...(trashed
+          ? { labelIdsByMessageId: capturedLabelIdsByMessageId }
+          : {}),
         authorizationError
       };
     }
   }
 
-  return { succeededIds, failedIds };
+  return {
+    succeededIds,
+    failedIds,
+    ...(trashed
+      ? { labelIdsByMessageId: capturedLabelIdsByMessageId }
+      : {})
+  };
 }
 
 export async function listGmailLabels(

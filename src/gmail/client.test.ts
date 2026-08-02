@@ -454,10 +454,19 @@ describe("decodeBase64Url", () => {
 });
 
 describe("setGmailMessagesTrashed", () => {
-  it("moves each selected message to trash with POST requests", async () => {
+  it("captures current labels immediately before moving each message to Trash", async () => {
     const requests: Array<{ url: string; method?: string }> = [];
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
-      requests.push({ url: String(input), method: init?.method });
+      const url = String(input);
+      requests.push({ url, method: init?.method });
+      if (!init?.method) {
+        return jsonResponse({
+          id: "message",
+          labelIds: url.includes("message%2F1")
+            ? ["INBOX", "Label_1"]
+            : ["Label_2"]
+        });
+      }
       return jsonResponse({ id: "message" });
     });
 
@@ -470,12 +479,28 @@ describe("setGmailMessagesTrashed", () => {
 
     expect(result).toEqual({
       succeededIds: ["message/1", "message-2"],
-      failedIds: []
+      failedIds: [],
+      labelIdsByMessageId: {
+        "message/1": ["INBOX", "Label_1"],
+        "message-2": ["Label_2"]
+      }
     });
     expect(requests).toEqual([
       {
+        url: expect.stringContaining(
+          "/messages/message%2F1?format=minimal&fields=id,labelIds"
+        ),
+        method: undefined
+      },
+      {
         url: expect.stringContaining("/messages/message%2F1/trash"),
         method: "POST"
+      },
+      {
+        url: expect.stringContaining(
+          "/messages/message-2?format=minimal&fields=id,labelIds"
+        ),
+        method: undefined
       },
       {
         url: expect.stringContaining("/messages/message-2/trash"),
@@ -502,9 +527,41 @@ describe("setGmailMessagesTrashed", () => {
     expect(fetchSpy.mock.calls[0]?.[1]?.method).toBe("POST");
   });
 
+  it("removes Trash and reapplies original labels when restoring", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(jsonResponse({ id: "message-1" }));
+
+    const result = await setGmailMessagesTrashed(
+      ["message-1"],
+      false,
+      createAuthSession(),
+      new AbortController().signal,
+      { "message-1": ["INBOX", "Label_1", "INBOX"] }
+    );
+
+    expect(result).toEqual({
+      succeededIds: ["message-1"],
+      failedIds: []
+    });
+    expect(String(fetchSpy.mock.calls[0]?.[0])).toContain(
+      "/messages/message-1/modify"
+    );
+    expect(fetchSpy.mock.calls[0]?.[1]).toMatchObject({
+      method: "POST",
+      body: JSON.stringify({
+        addLabelIds: ["INBOX", "Label_1"],
+        removeLabelIds: ["TRASH"]
+      })
+    });
+  });
+
   it("stops after a failure and reports unprocessed messages", async () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        jsonResponse({ id: "message-1", labelIds: ["INBOX"] })
+      )
       .mockResolvedValueOnce(jsonResponse({ id: "message-1" }))
       .mockResolvedValueOnce(jsonResponse({ error: "invalid" }, 400));
 
@@ -517,9 +574,12 @@ describe("setGmailMessagesTrashed", () => {
 
     expect(result).toEqual({
       succeededIds: ["message-1"],
-      failedIds: ["message-2", "message-3"]
+      failedIds: ["message-2", "message-3"],
+      labelIdsByMessageId: {
+        "message-1": ["INBOX"]
+      }
     });
-    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
   });
 
   it("returns authorization failures so the UI can request reconnection", async () => {
