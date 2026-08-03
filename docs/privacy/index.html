@@ -26,7 +26,7 @@
 
     <main class="shell policy">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated August 1, 2026</p>
+      <p class="updated">Last updated August 3, 2026</p>
 
       <h2>Overview</h2>
       <p>
@@ -61,10 +61,13 @@
 
       <h2>Authentication</h2>
       <p>
-        The extension uses Chrome Identity to obtain a Google OAuth access
-        token. The token is managed by Chrome and used only to communicate
-        directly with Google's Gmail API over HTTPS. It is not sent to or
-        stored by the extension developer.
+        On Chrome, the extension uses Chrome Identity to obtain a Google OAuth
+        access token. On Firefox, it uses Mozilla's
+        <code>browser.identity</code> authorization flow and holds the access
+        token temporarily in extension memory rather than local storage. On
+        both browsers, the token is used only to communicate directly with
+        Google's Gmail API over HTTPS. It is not sent to or stored by the
+        extension developer.
       </p>
 
       <h2>Data not collected</h2>
@@ -82,7 +85,7 @@
       <p>
         The extension does not persist search results or attachment contents.
         Gmail message IDs and their Gmail label IDs needed for Undo are stored
-        temporarily in Chrome's extension-only local storage on the user's
+        temporarily in the browser's extension-only local storage on the user's
         device. Undo history is limited to 20 recent Trash actions and expires
         after seven days. It is not synchronized or sent to the developer.
       </p>
@@ -102,12 +105,13 @@
       <h2>Limited Use</h2>
       <p>
         The use of information received from Google APIs will adhere to the
-        Chrome Web Store User Data Policy, including the Limited Use
-        requirements. Google user data is used only to provide the extension's
+        Google API Services User Data Policy, including the Limited Use
+        requirements. The Chrome version also follows the Chrome Web Store User
+        Data Policy. Google user data is used only to provide the extension's
         user-facing Gmail attachment search, download, and reversible Trash
-        features. It is not transferred for advertising, sold to third
-        parties, used to determine creditworthiness, or made available for
-        humans to read.
+        features. It is not transferred for advertising, sold to third parties,
+        used to determine creditworthiness, or made available for humans to
+        read.
       </p>
 
       <h2>User control</h2>
