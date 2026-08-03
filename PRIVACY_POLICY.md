@@ -1,6 +1,6 @@
 # Privacy Policy for Mail Attachment Lens
 
-**Last updated August 1, 2026**
+**Last updated August 3, 2026**
 
 ## Overview
 
@@ -30,9 +30,12 @@ for a user-requested download.
 
 ## Authentication
 
-The extension uses Chrome Identity to obtain a Google OAuth access token. The
-token is managed by Chrome and used only to communicate directly with Google's
-Gmail API over HTTPS. It is not sent to or stored by the extension developer.
+On Chrome, the extension uses Chrome Identity to obtain a Google OAuth access
+token. On Firefox, it uses Mozilla's `browser.identity` authorization flow and
+holds the access token temporarily in extension memory rather than local
+storage. On both browsers, the token is used only to communicate directly with
+Google's Gmail API over HTTPS. It is not sent to or stored by the extension
+developer.
 
 ## Data not collected
 
@@ -49,11 +52,12 @@ The extension does not:
 ## Local storage
 
 The extension does not persist search results or attachment contents. It stores
-only minimal extension state, such as the open dashboard tab reference, the
-completed OAuth-scope migration version, and Gmail message IDs from up to 20
-recent Trash actions together with their Gmail label IDs so multi-level Undo
-can restore messages to their previous locations after the dashboard is
-closed. That Undo history stays in the browser and expires after seven days.
+only minimal state in the browser's extension-only local storage, such as the
+open dashboard tab reference, the completed OAuth-scope migration version, and
+Gmail message IDs from up to 20 recent Trash actions together with their Gmail
+label IDs so multi-level Undo can restore messages to their previous locations
+after the dashboard is closed. That Undo history stays on the user's device and
+expires after seven days.
 
 ## Third parties
 
@@ -63,12 +67,13 @@ extension.
 
 ## Limited Use
 
-The use of information received from Google APIs will adhere to the Chrome Web
-Store User Data Policy, including the Limited Use requirements. Google user
-data is used only to provide the extension's user-facing Gmail attachment
-search, download, and reversible Trash features. It is not transferred for
-advertising, sold to third parties, used to determine creditworthiness, or made
-available for humans to read.
+The use of information received from Google APIs will adhere to the Google API
+Services User Data Policy, including the Limited Use requirements. The Chrome
+version also follows the Chrome Web Store User Data Policy. Google user data is
+used only to provide the extension's user-facing Gmail attachment search,
+download, and reversible Trash features. It is not transferred for advertising,
+sold to third parties, used to determine creditworthiness, or made available
+for humans to read.
 
 ## User control
 
