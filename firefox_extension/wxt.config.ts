@@ -6,7 +6,7 @@ export default defineConfig({
     name: "Mail Attachment Lens",
     description:
       "Turn email attachments into a sortable file list. Filter by type, sender, or date. Download files and clean up source emails.",
-    version: "0.1.2",
+    version: "0.1.3",
     permissions: ["identity", "storage"],
     host_permissions: ["https://gmail.googleapis.com/*"],
     action: {
@@ -34,9 +34,6 @@ export default defineConfig({
             "personalCommunications"
           ]
         }
-      },
-      gecko_android: {
-        strict_min_version: "142.0"
       }
     }
   }
