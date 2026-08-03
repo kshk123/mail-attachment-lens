@@ -1,0 +1,15 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "include": [
+    "./.wxt/wxt.d.ts",
+    "./**/*.ts",
+    "./**/*.tsx",
+    "../src/**/*.ts"
+  ]
+}
