@@ -5,9 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Turn email attachments into a sortable file list. Download files and move unwanted emails to Trash."
+      content="Browse Gmail attachments as a sortable file list. Filter by type, sender, subject, or date, download files, and move unwanted source emails to Trash."
     />
     <meta name="theme-color" content="#1d5138" />
+    <link rel="canonical" href="https://kshk123.github.io/mail-attachment-lens/" />
+    <meta property="og:title" content="Mail Attachment Lens" />
+    <meta
+      property="og:description"
+      content="Browse Gmail attachments as a sortable file list. No search operators required."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://kshk123.github.io/mail-attachment-lens/"
+    />
+    <meta
+      property="og:image"
+      content="https://kshk123.github.io/mail-attachment-lens/assets/demo-poster.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Mail Attachment Lens</title>
     <link rel="icon" href="./assets/icon-48.png" />
     <link rel="stylesheet" href="./styles.css" />
@@ -19,8 +35,10 @@
         <span>Mail Attachment Lens</span>
       </a>
       <nav aria-label="Main navigation">
+        <a href="#demo">Demo</a>
         <a href="#features">Features</a>
         <a href="./privacy/">Privacy</a>
+        <a href="https://github.com/kshk123/mail-attachment-lens">Source</a>
       </nav>
     </header>
 
@@ -28,17 +46,61 @@
       <section class="hero">
         <div>
           <p class="eyebrow">Browser extension for Gmail</p>
-          <h1>See the files inside your mailbox.</h1>
+          <h1>Browse Gmail attachments like files.</h1>
           <p class="hero-copy">
-            Turn email attachments into a sortable file list. Filter by type,
-            sender, subject, or date. Download files and move unwanted emails
-            to Trash.
+            Filter by type, sender, subject, or date without learning Gmail
+            search operators. Download files worth keeping and move unwanted
+            source emails to Trash.
           </p>
+          <div class="hero-actions">
+            <a
+              class="button button-primary"
+              href="https://chromewebstore.google.com/detail/mail-attachment-lens/dkhihfhcobnmoeaagcndaccmojdpomfe"
+              >Add to Chrome</a
+            >
+            <a
+              class="button button-secondary"
+              href="https://github.com/kshk123/mail-attachment-lens"
+              >View source</a
+            >
+          </div>
+          <p class="trust-note">Free and open source. No application backend.</p>
         </div>
         <img
           src="./assets/icon-128.png"
           alt="Mail Attachment Lens magnifying glass and paperclip logo"
         />
+      </section>
+
+      <section class="demo-section" id="demo">
+        <div class="section-heading">
+          <p class="eyebrow">See it in action</p>
+          <h2>From mailbox search to a sortable attachment list</h2>
+          <p>
+            Choose simple filters, inspect matching attachments, download what
+            you need, and clean up the source emails without leaving the page.
+          </p>
+        </div>
+        <video
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          poster="./assets/demo-poster.png"
+        >
+          <source src="./assets/mail-attachment-lens-demo.mp4" type="video/mp4" />
+          Your browser does not support embedded video.
+        </video>
+      </section>
+
+      <section class="content-card comparison-card">
+        <p class="eyebrow">Why use it?</p>
+        <h2>Gmail searches emails. This shows the files.</h2>
+        <p>
+          Gmail can find attachments when you know the right operators. Mail
+          Attachment Lens turns those results into a file-focused list that you
+          can sort, scan, and act on.
+        </p>
       </section>
 
       <section class="content-card" id="features">
@@ -65,12 +127,30 @@
         </p>
         <a href="./privacy/">Read the privacy policy</a>
       </section>
+
+      <section class="final-cta">
+        <div>
+          <p class="eyebrow">Ready to look through your attachments?</p>
+          <h2>Open your mailbox as a file list.</h2>
+        </div>
+        <a
+          class="button button-primary"
+          href="https://chromewebstore.google.com/detail/mail-attachment-lens/dkhihfhcobnmoeaagcndaccmojdpomfe"
+          >Add to Chrome</a
+        >
+      </section>
     </main>
 
     <footer class="site-footer">
-      <div class="shell">
-        Mail Attachment Lens is an independent extension and is not affiliated
-        with or endorsed by Google.
+      <div class="shell footer-content">
+        <span>
+          Mail Attachment Lens is an independent extension and is not affiliated
+          with or endorsed by Google.
+        </span>
+        <span>
+          <a href="https://github.com/kshk123/mail-attachment-lens">Source</a>
+          · <a href="./privacy/">Privacy</a>
+        </span>
       </div>
     </footer>
   </body>
