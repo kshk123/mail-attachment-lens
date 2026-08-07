@@ -6,9 +6,12 @@ selective Undo.
 
 ![Mail Attachment Lens demo](store-assets/video/mail-attachment-lens-demo.gif)
 
-The first implementation target is Google Chrome. Firefox will use the same
-search, extraction, filtering, sorting, storage, and UI code with a separate
-authentication adapter and browser build.
+Install it from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/mail-attachment-lens/dkhihfhcobnmoeaagcndaccmojdpomfe)
+or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mail-attachment-lens/).
+
+Chrome and Firefox share the search, extraction, filtering, sorting, storage,
+and UI code, with separate authentication adapters and browser builds.
 
 ## Current functionality
 
