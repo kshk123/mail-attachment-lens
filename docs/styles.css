@@ -255,6 +255,13 @@ h1 {
   margin-bottom: 0;
 }
 
+.store-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .site-footer {
   padding: 28px 0 42px;
   border-top: 1px solid #d8ddd8;
@@ -299,6 +306,10 @@ h1 {
   }
 
   .final-cta .button {
+    width: 100%;
+  }
+
+  .store-actions {
     width: 100%;
   }
 }
